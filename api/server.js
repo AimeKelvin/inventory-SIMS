@@ -2,6 +2,7 @@ import express from 'express';
 import db from "./config/db.js";
 import session from "express-session";
 import authRoutes from "./routes/auth.routes.js"
+import sparepartRoutes from "./routes/spare_parts.routes.js"
 
 
 const app = express();
@@ -19,6 +20,7 @@ app.use(session({
 }))
 
 app.use(authRoutes)
+app.use(sparepartRoutes)
 
 
 app.listen(8001, ()=>{

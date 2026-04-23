@@ -1,6 +1,7 @@
 CREATE DATABASE inventory_sims;
 USE inventory_sims;
 
+
 CREATE TABLE users(
 user_id INT PRIMARY KEY AUTO_INCREMENT,
 username VARCHAR(100) NOT NULL UNIQUE,
