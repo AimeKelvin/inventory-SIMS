@@ -3,6 +3,8 @@ import db from "./config/db.js";
 import session from "express-session";
 import authRoutes from "./routes/auth.routes.js"
 import sparepartRoutes from "./routes/spare_parts.routes.js"
+import stockOutRoutes from "./routes/stock_out.routes.js"
+import stockInRoutes from "./routes/stock_in.routes.js"
 
 
 const app = express();
@@ -21,7 +23,8 @@ app.use(session({
 
 app.use(authRoutes)
 app.use(sparepartRoutes)
-
+app.use(stockOutRoutes)
+app.use(stockInRoutes)
 
 app.listen(8001, ()=>{
     console.log('Server is running on port 8001');
