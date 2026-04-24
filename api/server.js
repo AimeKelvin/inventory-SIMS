@@ -5,7 +5,7 @@ import authRoutes from "./routes/auth.routes.js"
 import sparepartRoutes from "./routes/spare_parts.routes.js"
 import stockOutRoutes from "./routes/stock_out.routes.js"
 import stockInRoutes from "./routes/stock_in.routes.js"
-
+import reportRoutes from "./routes/report.routes.js"
 
 const app = express();
 app.use(express.json())
@@ -25,6 +25,7 @@ app.use(authRoutes)
 app.use(sparepartRoutes)
 app.use(stockOutRoutes)
 app.use(stockInRoutes)
+app.use(reportRoutes)
 
 app.listen(8001, ()=>{
     console.log('Server is running on port 8001');
