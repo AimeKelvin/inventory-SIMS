@@ -1,5 +1,6 @@
 import express from 'express';
 import db from "./config/db.js";
+import cors from "cors"
 import session from "express-session";
 import authRoutes from "./routes/auth.routes.js"
 import sparepartRoutes from "./routes/spare_parts.routes.js"
@@ -9,7 +10,7 @@ import reportRoutes from "./routes/report.routes.js"
 
 const app = express();
 app.use(express.json())
-
+app.use(cors())
 app.use(session({
     secret: "This is a sexy secret key",
     resave: false,

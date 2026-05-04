@@ -1,5 +1,5 @@
 import express from "express";
-import { getDailyStockOut, getStockStatus } from "../controllers/reportController.js";
+import { getDailyStockOut, getStockStatus } from "../controllers/report.controller.js";
 
 const router = express.Router();
 
