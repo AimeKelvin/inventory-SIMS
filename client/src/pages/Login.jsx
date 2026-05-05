@@ -1,71 +1,87 @@
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext.jsx';
-import Toast from '../components/Toast.jsx';
 
 export default function Login() {
   const navigate = useNavigate();
   const { login, loading } = useAuth();
-  const [form, setForm] = useState({ username: '', password: '' });
+
+  const [username, setUsername] = useState('');
+  const [password, setPassword] = useState('');
   const [error, setError] = useState('');
 
   async function handleSubmit(e) {
     e.preventDefault();
     setError('');
 
-    if (!form.username.trim() || !form.password.trim()) {
-      setError('Please enter username and password.');
+    if (!username || !password) {
+      setError('Username and password are required.');
       return;
     }
 
     try {
-      await login(form.username.trim(), form.password);
+      await login(username.trim(), password);
       navigate('/spare-parts');
     } catch (err) {
-      setError(err.message);
+      setError(err.message || 'Login failed.');
     }
   }
 
   return (
-    <main className="grid min-h-screen place-items-center bg-[#F8F7F5] px-5 py-10">
-      <div className="w-full max-w-md">
-        <div className="mb-8 text-center">
-          <p className="text-xs font-bold uppercase tracking-[0.24em] text-stone-500">Inventory Sims</p>
-          <h1 className="mt-3 text-4xl font-bold tracking-tight text-stone-950">Welcome back</h1>
-          <p className="mt-3 text-sm text-stone-500">Login to manage stock, spare parts, and reports.</p>
+    <main className="flex min-h-screen items-center justify-center bg-[#F8F7F5] px-4">
+      <div className="w-full max-w-sm rounded-2xl border border-stone-200 bg-white p-6 shadow-sm">
+        <div className="mb-6 text-center">
+          <h1 className="text-2xl font-bold text-stone-950">Inventory Sims</h1>
+          <p className="mt-2 text-sm text-stone-500">
+            Sign in to manage your inventory.
+          </p>
         </div>
 
-        <form onSubmit={handleSubmit} className="card p-6">
-          <Toast type="error" message={error} onClose={() => setError('')} />
-
-          <div className="space-y-5">
-            <div>
-              <label className="label">Username</label>
-              <input
-                className="input"
-                value={form.username}
-                onChange={(e) => setForm({ ...form, username: e.target.value })}
-                placeholder="aime"
-              />
-            </div>
-            <div>
-              <label className="label">Password</label>
-              <input
-                className="input"
-                type="password"
-                value={form.password}
-                onChange={(e) => setForm({ ...form, password: e.target.value })}
-                placeholder="••••••••"
-              />
-            </div>
-            <button disabled={loading} className="btn-primary w-full">
-              {loading ? 'Signing in...' : 'Sign in'}
-            </button>
+        {error && (
+          <div className="mb-4 rounded-xl bg-red-50 px-4 py-3 text-sm text-red-600">
+            {error}
           </div>
+        )}
+
+        <form onSubmit={handleSubmit} className="space-y-4">
+          <div>
+            <label className="mb-1 block text-sm font-medium text-stone-700">
+              Username
+            </label>
+            <input
+              className="w-full rounded-xl border border-stone-200 px-4 py-3 text-sm outline-none focus:border-stone-900"
+              value={username}
+              onChange={(e) => setUsername(e.target.value)}
+              placeholder="Enter username"
+            />
+          </div>
+
+          <div>
+            <label className="mb-1 block text-sm font-medium text-stone-700">
+              Password
+            </label>
+            <input
+              className="w-full rounded-xl border border-stone-200 px-4 py-3 text-sm outline-none focus:border-stone-900"
+              type="password"
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
+              placeholder="Enter password"
+            />
+          </div>
+
+          <button
+            disabled={loading}
+            className="w-full rounded-xl bg-stone-950 px-4 py-3 text-sm font-semibold text-white disabled:cursor-not-allowed disabled:opacity-60"
+          >
+            {loading ? 'Signing in...' : 'Sign in'}
+          </button>
         </form>
 
-        <p className="mt-6 text-center text-sm text-stone-500">
-          No account? <Link to="/register" className="font-semibold text-stone-950 underline">Create one</Link>
+        <p className="mt-5 text-center text-sm text-stone-500">
+          No account?{' '}
+          <Link to="/register" className="font-semibold text-stone-950 underline">
+            Create one
+          </Link>
         </p>
       </div>
     </main>
