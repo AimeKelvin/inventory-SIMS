@@ -10,23 +10,29 @@ import reportRoutes from "./routes/report.routes.js"
 
 const app = express();
 app.use(express.json())
-app.use(cors())
-app.use(session({
-    secret: "This is a sexy secret key",
-    resave: false,
-    saveUninitialized: false,
-    cookie: {
-        httpOnly: true,
-        secure: true,
-        maxAge: 1000 * 60 * 60 * 24 
-    }
-}))
+ 
+app.use(cors({
+  origin: "http://localhost:5173",
+  credentials: true
+}));
 
-app.use(authRoutes)
-app.use(sparepartRoutes)
-app.use(stockOutRoutes)
-app.use(stockInRoutes)
-app.use(reportRoutes)
+app.use(session({
+  secret: "This is a sexy secret key",
+  resave: false,
+  saveUninitialized: false,
+  cookie: {
+    httpOnly: true,
+    secure: false, // important for localhost HTTP
+    sameSite: "lax",
+    maxAge: 1000 * 60 * 60 * 24
+  }
+}));
+
+app.use("/auth", authRoutes)
+app.use("/spare-parts", sparepartRoutes)
+app.use("/stockout", stockOutRoutes)
+app.use("/stockin", stockInRoutes)
+app.use("/reports", reportRoutes)
 
 app.listen(8001, ()=>{
     console.log('Server is running on port 8001');

@@ -3,7 +3,7 @@ import Router from "express"
 
 let router = Router()
 
-router.post("/spare-parts", addSparePart)
-router.get("/spare-parts", getSpareParts)
+router.post("/", addSparePart)
+router.get("/", getSpareParts)
 
 export default router

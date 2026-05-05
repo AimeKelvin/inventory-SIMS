@@ -1,51 +1,40 @@
-import {useState, useEffect} from 'react'
+import { Navigate, Route, Routes } from 'react-router-dom';
+import AppLayout from './layouts/AppLayout.jsx';
+import Login from './pages/Login.jsx';
+import Register from './pages/Register.jsx';
+import SpareParts from './pages/SpareParts.jsx';
+import StockIn from './pages/StockIn.jsx';
+import StockOut from './pages/StockOut.jsx';
+import Reports from './pages/Reports.jsx';
+import NotFound from './pages/NotFound.jsx';
+import ProtectedRoute from './components/ProtectedRoute.jsx';
 
-function App() {
-
-  const [parts, setParts] = useState([])
-
-  let fetchParts = async () => {
-try{
-     let response = await fetch("http://localhost:8001/spare-parts")
-   let data = await response.json()
-   setParts(data)
-}catch(error){
-  console.log(error)
-}
-  }
-
-  useEffect(()=>{
-    fetchParts()
-  }, [])
-
-
+export default function App() {
   return (
-    <div>
-      <table border={1}>
-<thead>
-  <tr>
-    <th>id</th>
-    <th>name</th>
-    <th>category</th>
-    <th>unit price</th>
-  </tr>
-</thead>
-<tbody>
-  {parts.map(part => (
-    <tr key = {part.spare_part_id}>
-<td>{part.spare_part_id}</td>
-<td>{part.name}</td>
-<td>{part.category}</td>
-<td>{part.unit_price}</td>
-    </tr>
-  ))
-  }
-</tbody>
+    <Routes>
+      {/* Default route */}
+      <Route path="/" element={<Navigate to="/spare-parts" replace />} />
 
-      </table>
-    
-    </div>
-  )
+      {/* Public routes */}
+      <Route path="/login" element={<Login />} />
+      <Route path="/register" element={<Register />} />
+
+      {/* Protected routes */}
+      <Route
+        element={
+          <ProtectedRoute>
+            <AppLayout />
+          </ProtectedRoute>
+        }
+      >
+        <Route path="/spare-parts" element={<SpareParts />} />
+        <Route path="/stock-in" element={<StockIn />} />
+        <Route path="/stock-out" element={<StockOut />} />
+        <Route path="/reports" element={<Reports />} />
+      </Route>
+
+      {/* 404 */}
+      <Route path="*" element={<NotFound />} />
+    </Routes>
+  );
 }
-
-export default App
